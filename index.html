@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My First Deployed Website</title>
+<style>
+:root {
+  --bg: #ffd84d;
+  --card: #ffffff;
+  --ink: #111111;
+  --muted: #333333;
+  --accent: #ff5c8a;
+  --accent-ink: #111111;
+  --border: #111111;
+  --shadow: #111111;
+}
+:root[data-theme="dark"] {
+  --bg: #111111;
+  --card: #1c1c1c;
+  --ink: #ffffff;
+  --muted: #d4d4d4;
+  --accent: #b8ff3c;
+  --accent-ink: #111111;
+  --border: #ffffff;
+  --shadow: #b8ff3c;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 24px 16px;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+  transition: background 0.2s;
+}
+main {
+  max-width: 640px;
+  margin: 0 auto;
+}
+.box {
+  background: var(--card);
+  border: 3px solid var(--border);
+  box-shadow: 8px 8px 0 var(--shadow);
+  padding: 24px;
+  margin-bottom: 28px;
+}
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+#greeting {
+  font-family: "Courier New", monospace;
+  font-weight: bold;
+  background: var(--accent);
+  color: var(--accent-ink);
+  border: 3px solid var(--border);
+  padding: 4px 12px;
+}
+h1 {
+  font-family: "Courier New", monospace;
+  font-size: clamp(1.9rem, 6vw, 2.8rem);
+  line-height: 1.1;
+  margin: 0 0 12px;
+}
+h2 {
+  font-family: "Courier New", monospace;
+  font-size: 1.3rem;
+  margin: 0 0 14px;
+}
+p { color: var(--muted); margin: 0; }
+button {
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: bold;
+  background: var(--accent);
+  color: var(--accent-ink);
+  border: 3px solid var(--border);
+  padding: 8px 18px;
+  cursor: pointer;
+  box-shadow: 4px 4px 0 var(--shadow);
+}
+button:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--shadow); }
+button:active { transform: translate(4px, 4px); box-shadow: none; }
+button.ghost { background: var(--card); color: var(--ink); }
+button:focus-visible { outline: 3px dashed var(--ink); outline-offset: 4px; }
+.row { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+#count {
+  font-family: "Courier New", monospace;
+  font-size: 2.6rem;
+  font-weight: bold;
+  min-width: 3ch;
+}
+ul { list-style: none; padding: 0; margin: 0; }
+li {
+  border: 3px solid var(--border);
+  padding: 10px 14px;
+  margin-bottom: 10px;
+  color: var(--muted);
+}
+li:last-child { margin-bottom: 0; }
+li strong { color: var(--ink); }
+</style>
+</head>
+<body>
+
+<main>
+  <div class="box">
+    <div class="top">
+      <span id="greeting" aria-live="polite">Hello</span>
+      <button class="ghost" id="theme" type="button" aria-pressed="false">Toggle theme</button>
+    </div>
+    <h1>My first deployed website</h1>
+    <p>Built with plain HTML, CSS and JavaScript, then published to the web. Replace this text with your own name and story.</p>
+  </div>
+
+  <div class="box">
+    <h2>Try the JavaScript</h2>
+    <div class="row">
+      <span id="count" aria-live="polite">0</span>
+      <button id="plus" type="button">Add one</button>
+      <button class="ghost" id="reset" type="button">Reset</button>
+    </div>
+  </div>
+
+  <div class="box">
+    <h2>What this site uses</h2>
+    <ul>
+      <li><strong>HTML</strong> gives the page its structure.</li>
+      <li><strong>CSS</strong> controls layout, color, and light or dark mode.</li>
+      <li><strong>JavaScript</strong> powers the greeting, counter, and theme toggle.</li>
+    </ul>
+  </div>
+</main>
+
+<script>
+var h = new Date().getHours();
+document.getElementById("greeting").textContent =
+  h < 12 ? "Good morning" : h < 18 ? "Good afternoon" : "Good evening";
+
+var n = 0;
+var c = document.getElementById("count");
+document.getElementById("plus").addEventListener("click", function () {
+  c.textContent = String(++n);
+});
+document.getElementById("reset").addEventListener("click", function () {
+  n = 0;
+  c.textContent = "0";
+});
+
+var root = document.documentElement;
+var themeButton = document.getElementById("theme");
+themeButton.addEventListener("click", function () {
+  var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  root.setAttribute("data-theme", next);
+  themeButton.setAttribute("aria-pressed", String(next === "dark"));
+  themeButton.textContent = next === "dark" ? "Light theme" : "Dark theme";
+});
+</script>
+
+</body>
+</html>
